@@ -13,7 +13,7 @@ This document covers the ASDS specification, its explanatory documents and its r
 ## 2. Roles
 
 - **Publisher — WeiXinTech.** Holds the specification name and publication channel, appoints the editors, and is the final decision-maker if editors disagree or no editor is available. It may decline a proposal.
-- **Editors.** Triage issues, guide discussion, review and merge pull requests, maintain the specification and examples, and publish editions. The publisher records who the editors are in the repository's contributor history.
+- **Editors.** Triage issues, guide discussion, review and merge pull requests, maintain the specification and examples, and publish editions. The publisher records the maintainer entry and contact route in [MAINTAINERS.md](MAINTAINERS.md); contributor history records individual contributions.
 - **Contributors.** Anyone who reports a problem, implements a site, tests an idea, or sends a pull request.
 - **Implementers and readers.** Sites and people who use ASDS. Their implementation reports and questions are the main evidence of whether a requirement is clear and affordable.
 
@@ -70,7 +70,7 @@ If llmstxt.org publishes a newer baseline, an ASDS edition may adopt it only aft
 ## 7. Corrections, privacy and conduct
 
 - A typo or broken link can be fixed by pull request and is listed in the CHANGELOG. A correction that changes what a reader would understand as the rule is a new edition, not a silent edit.
-- Do not put secrets, customer data or private links in an issue or example. For a vulnerability in the examples or scripts, use the repository's private security reporting channel or contact the publisher without including the secret in a public issue.
+- Do not put secrets, customer data or private links in an issue or example. For a vulnerability in the examples or scripts, use the private reporting route in [MAINTAINERS.md](MAINTAINERS.md) without including the secret in a public issue.
 - Discussion should be specific, factual and respectful. Challenge the proposal, not the person. A publisher or editor may moderate a thread that becomes abusive or discloses private information.
 
 ## 8. Changing this document

@@ -29,7 +29,7 @@
     "newSiteVersion": {
       "type": "string",
       "pattern": "^[0-9]{4}\\.(0[1-9]|1[0-2])\\.(0[1-9]|[12][0-9]|3[01])\\.[1-9][0-9]*$",
-      "description": "YYYY.MM.DD.N: the UTC date of publishedAt and a same-day sequence number starting at 1."
+      "description": "YYYY.MM.DD.N: the calendar date written in publishedAt (with its own offset) and a same-day sequence number starting at 1."
     },
     "version": {
       "description": "A 0.2 entry uses the YYYY.MM.DD.N form. A historical entry first published under 0.1 keeps its original string (for example 2026.12.1) and is not renumbered.",

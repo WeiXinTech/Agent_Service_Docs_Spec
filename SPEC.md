@@ -49,7 +49,7 @@ A statement is an **ASDS addition** only if it appears as ASDS-01 to ASDS-20. Se
 | **Agent home** | The site-level entry document at the site root, `/llms.txt`. In ASDS 0.2 this is the one and only ASDS entry. |
 | **Public documentation** | Documentation that anyone can read without signing in. ASDS 0.2 is scoped to public documentation; it also defines access metadata for restricted documentation. |
 | **Documentation unit** | A distinct public document presented as part of the site's Agent-facing documentation, together with its representations. |
-| **View** | One representation of the same content: HTML, Markdown, JSON or Atom. Two views of one document must not disagree about the content. |
+| **View** | One representation of the same content: HTML, Markdown, JSON or Atom. Two views of one document **MUST NOT** disagree about the content. |
 | **Runtime contract** | The service's actual API, schema, permission check and response that decide what happens. |
 | **Use case** | A situation-shaped guide following ASDS-14. |
 | **External reference** | A dated, time-bound note about third-party behaviour following ASDS-15. |
@@ -249,7 +249,7 @@ The home **MUST** include the v2.1 blockquote summary. It **MUST NOT**:
 - include facts that only signed-in users may see;
 - become a mirror of the API reference: field tables, endpoint inventories and long policy text belong in linked documents.
 
-The home is a summary, not a contract. It **SHOULD** be readable in one or two screens (roughly 3,000–6,000 Unicode characters for a Chinese-language page); that guidance does not override the content requirements above.
+The home is a summary, not a contract. It **SHOULD** remain a short overview; for a Chinese-language page, roughly 3,000–6,000 Unicode characters is a working target, not a hard cap. That guidance does not override the content requirements above.
 
 ### 5.6 File lists and Markdown targets (ASDS-05)
 
@@ -322,16 +322,16 @@ The three starting situations above satisfy ASDS-04; the H2 file lists in the fu
 YYYY.MM.DD.N
 ```
 
-- `YYYY`, `MM` and `DD` are the UTC calendar date of the release's `publishedAt`, written with four, two and two digits. The date **MUST** be a real calendar date.
+- `YYYY`, `MM` and `DD` are the calendar date written in the release's `publishedAt` value, in the UTC offset that value itself carries, written with four, two and two digits. The date **MUST** be a real calendar date. A timestamp and its version date **MUST** use the same offset: `2026-12-25T05:30:00+08:00` has date part `2026.12.25`.
 - `N` is a positive decimal integer with no leading zero: `1`, `2`, `3`, …
-- On the first release of a UTC date, `N` is `1`; each further release on that UTC date increases `N` by exactly one. The same siteVersion **MUST NOT** be reused.
+- On the first release for a calendar date in its `publishedAt` offset, `N` is `1`; each further release for that same date increases `N` by exactly one. The same siteVersion **MUST NOT** be reused.
 - A release that changes the current public documentation set **MUST** get a new siteVersion and a new ledger entry (ASDS-10). One siteVersion identifies one snapshot of the whole public documentation set.
 
 Valid: `2026.12.25.1`, `2026.12.25.2`, `2027.01.03.1`.
 
 Not valid for a new release: `2026.12.1`, `2026.12.25`, `2026.12.25.0`, `2026.12.25.01`, `v2026.12.25.1`.
 
-The date is the UTC date, even when `publishedAt` is written with another offset. For example, `2026-12-25T09:30:00+08:00` is 01:30 UTC on 25 December 2026, so its date part is `2026.12.25`.
+Use the calendar date in the offset written in `publishedAt`, not a separately converted date. For example, `2026-12-25T09:30:00+08:00` has date part `2026.12.25`; the same instant written as `2026-12-25T01:30:00Z` is also 25 December and may use the same form. If an instant is written as `2026-12-24T21:30:00Z`, its date part is `2026.12.24`; a timestamp and its version date **MUST** use the same offset.
 
 `siteVersion` is not an API compatibility version, a schema digest, a CLI version, this specification's version, or a per-document version. A site **MUST NOT** apply this format to those other things, and a site **MUST NOT** give a page its own date-based version.
 
@@ -339,7 +339,7 @@ The 0.1 site version `2026.12.1` may appear only as a historical entry (ASDS-12)
 
 ### 6.2 Timestamps (ASDS-08)
 
-`Updated` in the home, `updatedAt` at the top of the release ledger, and `publishedAt` on a release entry **MUST** be RFC 3339 date-times with an explicit UTC offset (`Z` or `±HH:MM`). A date-only value such as `2026-12-25` **MUST NOT** be used for these fields. Fractional seconds are allowed.
+`Updated` in the home, `updatedAt` at the top of the release ledger, and `publishedAt` on a release entry **MUST** be RFC 3339 date-times with an explicit numeric UTC offset (`Z` or `±HH:MM`). A date-only value such as `2026-12-25` **MUST NOT** be used for these fields. Fractional seconds are allowed.
 
 The home's `Updated`, the ledger's `updatedAt`, and the `publishedAt` of the entry named by the ledger's current `siteVersion` **MUST** denote the same instant. Example: `2026-12-25T09:30:00+08:00`.
 
@@ -431,7 +431,7 @@ The JSON release record **MUST** be valid JSON with this shape:
 
 A breaking change **MUST** carry a migration or replacement note. An entry **MUST NOT** be an internal work log, a roadmap promise or a description of an unreleased feature. Additional fields **MAY** be present; readers **MUST** ignore fields they do not understand.
 
-The ledger **MUST** include every published siteVersion. The current ledger is the only place where the current siteVersion is declared for machines.
+The ledger **MUST** include every published siteVersion and is the source of truth for version history. Every other view's `siteVersion` (including a JSON field or the Atom element in §6.3) **MUST** equal the ledger's current value.
 
 ### 6.6 Append-only history and corrections (ASDS-12)
 
@@ -443,13 +443,13 @@ A correction to a published release, however small, is a new entry; a typo fix d
 
 ### 6.7 `docRevision` (ASDS-13)
 
-A site **MAY** add `docRevision` to a document or representation to identify exact content bytes. When present it **MUST** have the form `sha256:` followed by 64 lowercase hexadecimal digits, and be the SHA-256 digest of the exact UTF-8 bytes of the representation it labels:
+A site **MAY** add `docRevision` to a document or representation to identify exact content bytes. When present it **MUST** have the form `sha256:` followed by 64 lowercase hexadecimal digits, and be the SHA-256 digest of the exact UTF-8 bytes of the representation it labels. The digest is computed over bytes without the `docRevision` field itself: for a Markdown footer, remove the whole line that carries the value before hashing; for a JSON field, remove that field; for an HTTP response, prefer the `ETag` or another response header.
 
 ```text
 docRevision: sha256:<64 lowercase hex digits>
 ```
 
-A Markdown document may show it in a footer, a JSON record may carry a field of the same name, and an HTTP response may expose the same content hash. `docRevision` is not a version: it does not replace siteVersion, does not substitute for a release entry, and changes whenever its exact bytes change. Two views of the same content may have different revisions because their bytes differ.
+A Markdown document may show it in a footer, a JSON record may carry a field of the same name, and an HTTP response may expose the same content hash. `docRevision` is not a version: it does not replace siteVersion, does not substitute for a release entry, and changes whenever its exact bytes change. Two views of the same content may have different revisions because their bytes differ. If showing a self-referential value would make the hash unstable, expose it in an HTTP header or a separate metadata field rather than in the hashed body.
 
 ## 7. Use cases (ASDS-14)
 
@@ -462,8 +462,8 @@ A page presented as a use case **MUST** state all of the following. The field na
 | `id` | A stable identifier. A title change does not change it. |
 | `title` | A short, recognisable situation. |
 | `status` | E.g. `draft`, `reviewed`, `verified`, `stale`, `retired`; the site defines the values it uses. |
-| `audience` | Who the use case is for, in a small, stable vocabulary. |
-| `phase` | When in the person's work it applies, in a small, stable vocabulary. |
+| `audience` | Who the use case is for, in a short, stable label. |
+| `phase` | When in the person's work it applies, in a short, stable label. |
 | `whenToUse` | The situation in which to use it. |
 | `whenNotToUse` | The boundary: what this use case is not for. |
 | `preconditions` | Account, role, consent, scope or other prerequisites. |
@@ -590,7 +590,7 @@ Requirements:
 
 ### 10.1 Link discovery (ASDS-06, repeated for the implementation view)
 
-For every HTML public documentation page, include both relations (HTML and/or HTTP); keep the site-root `/llms.txt` reachable from ordinary navigation as well. A `rel="describedby"` header is also useful on non-HTML resources, as llms.txt v2.1 notes. Keep `robots.txt` and `sitemap.xml` at the appropriate host root; public documentation **SHOULD** be in the sitemap, and gated or internal pages **MUST NOT** be. The Agent home is not a replacement for a sitemap or structured data, and the presence of `/llms.txt` is not a ranking signal.
+For every HTML public documentation page, both relations **MUST** be present (in HTML and/or HTTP); the site-root `/llms.txt` **MUST** also be reachable from ordinary navigation. A `rel="describedby"` header is also useful on non-HTML resources, as llms.txt v2.1 notes. `robots.txt` and `sitemap.xml` **MUST** remain at the appropriate host root; public documentation **SHOULD** be in the sitemap, and gated or internal pages **MUST NOT** be. The Agent home is not a replacement for a sitemap or structured data, and the presence of `/llms.txt` is not a ranking signal.
 
 Example header, on an HTML page and, where supported, on its Markdown view:
 
@@ -611,7 +611,7 @@ Link: </llms.txt>; rel="describedby",
 - A site **MUST** name a public owner (a person or team) and a review path (issue tracker, email or feedback link) for its Agent-facing documentation, and make both reachable from the documentation.
 - A site **SHOULD** review links, version claims and stale statements at least monthly, and record the date of the last review.
 - When a service, policy, main UI path, permission model or third-party behaviour changes, affected documents **MUST** be updated or marked stale.
-- A previously public documentation URL **MUST NOT** return a bare 404. It **MUST** remain reachable, redirect (301/308) to its successor, or return `410 Gone` with a link to the successor. Never leave an adopter following a dead link with no replacement.
+- A previously public documentation URL **MUST NOT** return a bare 404. It **MUST** remain reachable, redirect (301/308) to its successor, or return `410 Gone` with a link to the successor. A site **MUST NOT** leave an adopter following a dead link with no replacement.
 - The source of truth for capabilities and contracts is the service, not a hand-copied page. Record which source a page was derived from when that helps the reader.
 - Before publishing, validate the single home, its version block, links, the public/internal boundary, status and dates, the JSON/Atom views, and access enforcement. The checklist in section 11 is the minimum.
 
@@ -638,7 +638,7 @@ A site claiming conformance **MUST** be able to answer yes to each item below. T
 
 **Version and history**
 
-- [ ] ASDS-07 — the current `siteVersion` matches `YYYY.MM.DD.N`, its date is the UTC date of `publishedAt`, `N` is the next number for that date, and it has not been reused.
+- [ ] ASDS-07 — the current `siteVersion` matches `YYYY.MM.DD.N`, its date is the calendar date written in `publishedAt`'s own offset, `N` is the next number for that date, and it has not been reused.
 - [ ] ASDS-08 — `Updated`, `updatedAt` and `publishedAt` are RFC 3339 with offsets and denote the same instant for the current release.
 - [ ] ASDS-09 — every current public page and every published view exposes the same `siteVersion`; no page has its own date-based version.
 - [ ] ASDS-10 — the Markdown change log and JSON ledger exist at stable public URLs and are rendered from one ledger; HTML and Atom views, if any, use the same entries and version.

@@ -22,7 +22,7 @@ Open an issue for a question, a problem or a proposal. Use a short title and inc
 3. the smallest example you can;
 4. whether this affects conformance, an optional practice, or only wording.
 
-Issues are public. Do not include credentials, private links, customer data or internal screenshots. For a vulnerability in the examples or scripts, use the repository's private security reporting channel, or contact the publisher without posting the secret.
+Issues are public. Do not include credentials, private links, customer data or internal screenshots. For a vulnerability in the examples or scripts, use the private reporting route in [MAINTAINERS.md](MAINTAINERS.md), without posting the secret publicly.
 
 ## Pull requests
 

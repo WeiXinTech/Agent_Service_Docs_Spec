@@ -15,7 +15,7 @@ A breaking draft revision. 0.2 supersedes 0.1 and is not backward-compatible wit
 
 ### Versioning and change records
 
-- `siteVersion` is now `YYYY.MM.DD.N`, where the date is the UTC date of `publishedAt` and `N` is the same-day sequence starting at 1. Several releases on one day are allowed.
+- `siteVersion` is now `YYYY.MM.DD.N`, where the date is the calendar date written in `publishedAt` (with its own offset) and `N` is the same-day sequence starting at 1. Several releases on one day are allowed.
 - `Updated`, `updatedAt` and `publishedAt` are RFC 3339 date-times with an explicit offset; the current values must denote one instant.
 - Every current public page and every HTML, Markdown, JSON and Atom view carries the same siteVersion. A page may not keep its own date-based version; `lastReviewed` and `docRevision` are not versions.
 - Added the optional `docRevision` SHA-256 content hash.

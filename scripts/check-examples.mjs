@@ -98,11 +98,6 @@ function isMarkdownTarget(target) {
   return /\.md$/i.test(pathname.split('#')[0].split('?')[0]);
 }
 
-function utcDateOf(instant) {
-  const date = new Date(instant);
-  if (Number.isNaN(date.getTime())) return null;
-  return date.toISOString().slice(0, 10);
-}
 
 function sameInstant(a, b) {
   return Date.parse(a) === Date.parse(b) && Number.isFinite(Date.parse(a));
@@ -196,7 +191,7 @@ check(/\.md$/.test(changelogUrl ?? ''), 'Changelog must point to a Markdown chan
 checkEqual(specValue, SPEC_URL, 'Spec must be the literal ASDS repository URL');
 if (VERSION_RE.test(siteVersion ?? '') && RFC3339_RE.test(updated ?? '')) {
   const match = VERSION_RE.exec(siteVersion);
-  checkEqual(`${match[1]}-${match[2]}-${match[3]}`, utcDateOf(updated), 'the siteVersion date must equal the UTC date of Updated');
+  checkEqual(`${match[1]}-${match[2]}-${match[3]}`, updated.slice(0, 10), 'the siteVersion date must equal the date written in Updated');
 }
 
 const detailHeads = homeHeads.filter((h) => h.level === 3 && h.index < firstH2);
@@ -352,7 +347,7 @@ for (const [index, entry] of ledger.entries.entries()) {
   } else {
     const match = VERSION_RE.exec(entry.version);
     check(Boolean(match), `${where}: version does not match YYYY.MM.DD.N`);
-    if (match) checkEqual(`${match[1]}-${match[2]}-${match[3]}`, utcDateOf(entry.publishedAt), `${where}: date part must equal the UTC date of publishedAt`);
+    if (match) checkEqual(`${match[1]}-${match[2]}-${match[3]}`, entry.publishedAt.slice(0, 10), `${where}: date part must equal the date written in publishedAt`);
   }
 }
 checkEqual(ledger.entries[0]?.version, ledger.siteVersion, 'the newest ledger entry must be the current siteVersion');
@@ -360,7 +355,7 @@ check(sameInstant(ledger.entries[0]?.publishedAt, ledger.updatedAt), 'the curren
 check(ledger.entries.some((entry) => entry.version === '2026.12.1'), 'the historical 0.1 version 2026.12.1 must be preserved');
 check(new Set(ledger.entries.map((entry) => entry.version)).size === ledger.entries.length, 'ledger versions must be unique');
 
-// On a given UTC date, 0.2 versions start at 1 and continue without a gap.
+// On a given calendar date (from the timestamp offset), 0.2 versions start at 1 and continue without a gap.
 const byDate = new Map();
 for (const entry of ledger.entries) {
   const match = VERSION_RE.exec(entry.version);

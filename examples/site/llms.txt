@@ -23,7 +23,7 @@ Example Site is a small workspace for a team's weekly review. A person sets a go
 
 This file is the site's Agent home. Every link in the file lists below points to an Agent-readable Markdown document. HTML pages, where they exist, are an optional human layer and point back to their Markdown source with `rel="alternate" type="text/markdown"`.
 
-Read [current capabilities](docs/capabilities.md) for what the service can do now and [the workspace guide](docs/workspace-guide.md) for its rules. Runtime facts come from the service, not from an example or an external note. The `Site version` above is shared by every current public page and by the HTML, Markdown, JSON and Atom views of the change record. The machine-readable release ledger is at https://example.com/changelog.json and its Atom feed is at https://example.com/changelog.atom.
+Read [current capabilities](docs/capabilities.md) for what the service can do now and [the workspace guide](docs/workspace-guide.md) for its rules. Runtime facts come from the service, not from an example or an external note. The `Site version` above is shared by every current public page and by the Markdown, JSON and Atom views of the change record. The example publishes no HTML change-record view; HTML is optional. The machine-readable release ledger is at https://example.com/changelog.json and its Atom feed is at https://example.com/changelog.atom.
 
 ### If you are an Agent
 
@@ -50,4 +50,4 @@ Owner: Example Site documentation team. Review path: https://example.com/feedbac
 
 ## External references
 
-- [Third-party desktop note](guides/third-party/desktop-local-computer.md): Third-party reference, not official; may expire; not a compatibility promise.
+- [Third-party reference index](guides/third-party/index.md): Observed notes about other software. Non-official, may expire, not a compatibility promise.

@@ -17,7 +17,7 @@ ASDS 0.2 is a breaking draft revision. This guide is for a site that adopted 0.1
 
 1. **Move the one entry to the site root.** Serve `/llms.txt` as the Agent home. Remove `/agent-service-docs.md` from navigation and as a primary link. If old links exist, keep that URL only as an HTTP 301 or 308 redirect to `/llms.txt`; do not serve two copies and do not require byte-identical bodies. Mention the move in the release entry so old readers can find the new home.
 
-2. **Pick a new site version for the 0.2 release.** It must be `YYYY.MM.DD.N`; for example, a release on 25 December 2026 might be `2026.12.25.1`. The date is the UTC date of `publishedAt`; N begins at 1 on that UTC date and increases by one per release on the same date. A 0.1 value such as `2026.12.1` is not a valid 0.2 siteVersion and must not be reused.
+2. **Pick a new site version for the 0.2 release.** It must be `YYYY.MM.DD.N`; for example, a release on 25 December 2026 might be `2026.12.25.1`. The date is the calendar date written in `publishedAt` (in the offset it carries); N begins at 1 on that date and increases by one per release on the same date. A 0.1 value such as `2026.12.1` is not a valid 0.2 siteVersion and must not be reused.
 
 3. **Replace the version block.** Put the four consecutive lines after `Base URL:` (or after the blockquote if there is no Base URL) and before the first H2:
 
