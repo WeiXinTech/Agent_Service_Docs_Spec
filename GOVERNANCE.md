@@ -61,10 +61,9 @@ If llmstxt.org publishes a newer baseline, an ASDS edition may adopt it only aft
 
 ## 6. Licence, contribution and marks
 
-- Contributions to specification text and documentation are accepted under **CC BY 4.0**. Contributions to code, examples, scripts and JSON Schema are accepted under the **Apache License 2.0**. This is inbound = outbound; there is no CLA and no copyright assignment.
+- Contributions to specification text, documentation, code, examples, scripts and JSON Schema are accepted under the **MIT + NO CLAUDE License (MITNC-1.0)**. This is inbound = outbound; there is no CLA and no copyright assignment.
 - By submitting a contribution you confirm you have the right to license it on those terms. Do not contribute material you cannot license that way, or third-party text without its licence and attribution.
-- [NOTICE](NOTICE) records attribution. Reuse should credit "Agent Service Docs Spec (ASDS) 0.2, WeiXinTech", link the repository and licence, and indicate changes.
-- The 0.1 edition was published under MIT + NO CLAUDE (MITNC-1.0); that licence applies to 0.1 only. The text is kept at [licenses/MITNC-1.0.txt](licenses/MITNC-1.0.txt).
+- Reuse should follow [LICENSE](LICENSE), including retaining the copyright and permission notice and the NO CLAUDE terms, and should credit "Agent Service Docs Spec (ASDS) 0.2, WeiXinTech", link the repository and indicate changes. The licence is source-available, not an OSI-approved open-source licence.
 - The name ASDS and the names of WeiXinTech and implementing sites remain their owners'. The `llms.txt` name and format belong to their project. No use of a name should imply certification, endorsement or official status.
 
 ## 7. Corrections, privacy and conduct

@@ -61,12 +61,7 @@ The script needs Node.js 20 or later and has no dependencies. If you add an exam
 
 ## Licence
 
-By contributing you agree that your contribution is licensed under:
-
-- **CC BY 4.0** for specification text and documentation; and
-- the **Apache License 2.0** for code, examples, scripts and JSON Schema.
-
-This is inbound = outbound; there is no CLA and no copyright assignment. Only contribute work you have the right to license this way. If you include third-party material, give its source and licence and make sure it is compatible. See [LICENSE](LICENSE), [LICENSE-CODE](LICENSE-CODE) and [NOTICE](NOTICE).
+By contributing you agree that your contribution is licensed under the **MIT + NO CLAUDE License (MITNC-1.0)**. This is inbound = outbound; there is no CLA and no copyright assignment. Only contribute work you have the right to license this way. If you include third-party material, give its source and licence and make sure it is compatible. See [LICENSE](LICENSE). The licence is source-available, not an OSI-approved open-source licence.
 
 ## Conduct
 

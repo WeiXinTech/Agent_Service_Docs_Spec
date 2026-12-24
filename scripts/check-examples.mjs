@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: LicenseRef-MITNC-1.0
 // Zero-dependency checks for the ASDS 0.2 examples and repository landmarks.
 // Run from anywhere: node scripts/check-examples.mjs
 // This script checks the repository examples. It is not a validator for a live site.
@@ -109,8 +109,8 @@ function sameInstant(a, b) {
 
 const requiredFiles = [
   'SPEC.md', 'README.md', 'README.zh.md', 'CHANGELOG.md', 'GOVERNANCE.md',
-  'CONTRIBUTING.md', 'DIFFERENCES.md', 'MIGRATION.md', 'NOTICE', 'LICENSE',
-  'LICENSE-CODE', 'licenses/MITNC-1.0.txt', 'examples/site/llms.txt',
+  'CONTRIBUTING.md', 'DIFFERENCES.md', 'MIGRATION.md', 'LICENSE',
+  'examples/site/llms.txt',
   'scripts/check-examples.mjs', 'schemas/release-v2.schema.json'
 ];
 for (const file of requiredFiles) {

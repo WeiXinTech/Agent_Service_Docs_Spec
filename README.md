@@ -60,9 +60,7 @@ ASDS is short for **Agent Service Docs Spec**, version 0.2, published by WeiXinT
 
 ## License
 
-Specification text and documentation are licensed under **[Creative Commons Attribution 4.0 International (CC BY 4.0)](LICENSE)** (`CC-BY-4.0`). Code, example files, scripts and JSON Schema — `examples/`, `scripts/` and `schemas/` — are licensed under the **[Apache License 2.0](LICENSE-CODE)** (`Apache-2.0`). See [NOTICE](NOTICE) for attribution.
-
-The 0.1 edition was published under the MIT + NO CLAUDE License (MITNC-1.0, `LicenseRef-MITNC-1.0`). That is a source-available licence, not an OSI-approved open-source licence; it applied to 0.1 only and does not apply to 0.2. Its text is kept for the historical record at [licenses/MITNC-1.0.txt](licenses/MITNC-1.0.txt).
+All material in this repository — the specification, documentation, code, examples, scripts and JSON Schema — is licensed under the **MIT + NO CLAUDE License (MITNC-1.0; `LicenseRef-MITNC-1.0`)**; see [LICENSE](LICENSE). This is the same licence used by the 0.1 edition. It is a source-available licence, not an OSI-approved open-source licence.
 
 Copyright © 2026 重庆未心科技有限公司 (WeiXinTech).
 

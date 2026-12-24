@@ -34,4 +34,4 @@ The script checks the inherited llms.txt v2.1 order, the ASDS version block, the
 
 ## License
 
-Everything in this directory is licensed under the Apache License 2.0; see [../LICENSE-CODE](../LICENSE-CODE). The specification text is CC BY 4.0; see [../LICENSE](../LICENSE).
+Everything in this directory is licensed under the MIT + NO CLAUDE License (MITNC-1.0); see [../LICENSE](../LICENSE).

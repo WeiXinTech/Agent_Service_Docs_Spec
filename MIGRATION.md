@@ -1,6 +1,6 @@
 # Migrating from ASDS 0.1 to 0.2
 
-ASDS 0.2 is a breaking draft revision. This guide is for a site that adopted 0.1, and for a reader of 0.1 documents. The normative rules are in [SPEC.md](SPEC.md); the 0.1 text remains in the repository's Git history. The 0.1 edition's licence is kept at [licenses/MITNC-1.0.txt](licenses/MITNC-1.0.txt).
+ASDS 0.2 is a breaking draft revision. This guide is for a site that adopted 0.1, and for a reader of 0.1 documents. The normative rules are in [SPEC.md](SPEC.md); the 0.1 text remains in the repository's Git history. The licence (MIT + NO CLAUDE, MITNC-1.0) is unchanged.
 
 ## At a glance
 
@@ -11,7 +11,7 @@ ASDS 0.2 is a breaking draft revision. This guide is for a site that adopted 0.1
 | Version scope | One wording asked surfaces to agree, but page dates could differ. | One site-wide `siteVersion` on every current public page and every HTML/Markdown/JSON/Atom view; no per-page date version. |
 | Release record | Loose minimum example with `releasedAt` dates. | One ledger, `release-v2` JSON, required fields, Markdown + JSON views (HTML/Atom if published), append-only. |
 | Link targets | Links could go to HTML or other resources. | H2 file-list links are Agent-readable Markdown; HTML is an optional human layer with `describedby` and `alternate` links. |
-| Licence | MIT + NO CLAUDE (MITNC-1.0), source-available. | Text/docs CC BY 4.0; code, examples, scripts and schemas Apache-2.0. 0.1 text keeps its old licence only as history. |
+| Licence | MIT + NO CLAUDE (MITNC-1.0), source-available. | Unchanged: MIT + NO CLAUDE (MITNC-1.0). |
 
 ## Steps
 
@@ -40,7 +40,7 @@ ASDS 0.2 is a breaking draft revision. This guide is for a site that adopted 0.1
 
 8. **Add the operational requirements.** Name a public owner and review path, review stale claims, expose `ETag` and answer `If-None-Match`, and keep retired URLs reachable or redirect them to a successor.
 
-9. **Update the licence and attribution for 0.2 material.** New specification text and documentation use CC BY 4.0; code, examples, scripts and JSON Schema use Apache-2.0. Keep the 0.1 notice and licence for copies of 0.1; do not describe the old MITNC licence as an open-source licence. A site reusing ASDS text should follow [NOTICE](NOTICE).
+9. **Keep the licence unchanged.** The repository continues under the MIT + NO CLAUDE License (MITNC-1.0); both 0.1 and 0.2 material use it. Do not describe MITNC-1.0 as an open-source licence. Follow [LICENSE](LICENSE) for reuse conditions and attribution.
 
 ## What does not need to change
 
@@ -51,5 +51,5 @@ The use-case and external-reference ideas from 0.1 survive; 0.2 mainly makes the
 ## History and the old licence
 
 - The 0.1 text stays visible in this repository's Git history and its changes are listed in [CHANGELOG.md](CHANGELOG.md). A 0.1 implementation is not automatically 0.2-conformant.
-- The 0.1 edition was offered under the MIT + NO CLAUDE License (MITNC-1.0, `LicenseRef-MITNC-1.0`), a source-available licence that is not OSI-approved open source. Those terms apply to the 0.1 edition only. The text is preserved at [licenses/MITNC-1.0.txt](licenses/MITNC-1.0.txt).
+- The repository, including both the 0.1 and 0.2 editions, is under the MIT + NO CLAUDE License (MITNC-1.0, `LicenseRef-MITNC-1.0`), a source-available licence that is not OSI-approved open source. See [LICENSE](LICENSE).
 - The 0.1 sample site version `2026.12.1` is retained as history in [examples/site/changelog.json](examples/site/changelog.json).

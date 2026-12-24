@@ -33,7 +33,7 @@ A breaking draft revision. 0.2 supersedes 0.1 and is not backward-compatible wit
 
 ### Repository and licence
 
-- **Licence change:** specification text and documentation are now CC BY 4.0; code, examples, scripts and JSON Schema are Apache-2.0. The 0.1 MIT + NO CLAUDE (MITNC-1.0) text is kept for history only at [licenses/MITNC-1.0.txt](licenses/MITNC-1.0.txt) and applies to 0.1 only. Added [LICENSE-CODE](LICENSE-CODE) and [NOTICE](NOTICE).
+- **Licence:** unchanged from 0.1. The repository remains under the MIT + NO CLAUDE License (MITNC-1.0; `LicenseRef-MITNC-1.0`); no split documentation/code licences were introduced.
 - Rewrote [README.md](README.md) and [README.zh.md](README.zh.md), adding the two-minute difference table at the top; added [DIFFERENCES.md](DIFFERENCES.md), [MIGRATION.md](MIGRATION.md) and a machine-readable release-record schema.
 - Corrected the README's claim that SPEC.md was in Chinese; the specification text is English and the Chinese README is an overview.
 - Rebuilt the examples as a small local site: every example uses `/llms.txt`, the version block follows `Base URL:`, file lists point at Markdown, and the shared siteVersion is `2026.12.25.2` in every page and view. Added Markdown and Atom change-log views.
@@ -41,7 +41,7 @@ A breaking draft revision. 0.2 supersedes 0.1 and is not backward-compatible wit
 - Added a zero-dependency `node scripts/check-examples.mjs` check for the examples and repository landmarks.
 - Added [GOVERNANCE.md](GOVERNANCE.md) and [CONTRIBUTING.md](CONTRIBUTING.md) at public-standard scope: proposals, review, release, compatibility boundary, licensing and the llms.txt v2.1 invariant.
 
-The 0.1 entry below is kept as written. Its licence statement applies to 0.1 only; its old entry path and version rules are superseded by 0.2.
+The 0.1 entry below is kept as written. Its old entry path and version rules are superseded by 0.2; the MIT + NO CLAUDE licence is unchanged.
 
 ## 0.1 — 2026-12-24
 

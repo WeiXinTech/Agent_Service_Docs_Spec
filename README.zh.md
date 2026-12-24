@@ -60,9 +60,7 @@ ASDS 是 **Agent Service Docs Spec** 的缩写，当前版本为 0.2，发布者
 
 ## 许可
 
-规范正文与文档采用 **[知识共享署名 4.0 国际许可协议（CC BY 4.0）](LICENSE)**（`CC-BY-4.0`）。代码、示例文件、脚本和 JSON Schema —— `examples/`、`scripts/` 与 `schemas/` —— 采用 **[Apache License 2.0](LICENSE-CODE)**（`Apache-2.0`）。署名信息见 [NOTICE](NOTICE)。
-
-0.1 版本曾采用 MIT + NO CLAUDE License（MITNC-1.0，`LicenseRef-MITNC-1.0`）。它不是 OSI 认可的开源许可，只适用于 0.1，不适用于 0.2。其原文保留在 [licenses/MITNC-1.0.txt](licenses/MITNC-1.0.txt) 供历史查阅。
+本仓库的全部材料——规范正文、文档、代码、示例、脚本和 JSON Schema——均采用 **MIT + NO CLAUDE License（MITNC-1.0，`LicenseRef-MITNC-1.0`）**，见 [LICENSE](LICENSE)。它与 0.1 使用的是同一许可。这是 source-available 许可，不是 OSI 认定的开源许可。
 
 Copyright © 2026 重庆未心科技有限公司（WeiXinTech）。
 

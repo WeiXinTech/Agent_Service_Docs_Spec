@@ -669,10 +669,9 @@ The repository's zero-dependency script `node scripts/check-examples.mjs` checks
 
 ## 13. Licensing, attribution and marks
 
-- The specification text and repository documentation — including this file, the READMEs, GOVERNANCE, CONTRIBUTING, CHANGELOG, DIFFERENCES, MIGRATION and NOTICE — are licensed under **Creative Commons Attribution 4.0 International (CC BY 4.0)**; see [LICENSE](LICENSE).
-- Code, example files, scripts and JSON Schema files — `examples/`, `scripts/` and `schemas/` — are licensed under the **Apache License 2.0**; see [LICENSE-CODE](LICENSE-CODE).
-- The **0.1 edition** was published under the MIT + NO CLAUDE License (MITNC-1.0, `LicenseRef-MITNC-1.0`). Those terms apply to that historical edition only. A copy is kept at [`licenses/MITNC-1.0.txt`](licenses/MITNC-1.0.txt) for the historical record; they do not apply to 0.2. The old licence is not an OSI-approved open-source licence and is not used for this edition.
-- When reusing the text, credit "Agent Service Docs Spec (ASDS) 0.2, WeiXinTech", link to <https://github.com/WeiXinTech/Agent_Service_Docs_Spec>, link the licence, and indicate changes. See [NOTICE](NOTICE).
+- All material in this repository — the specification text, documentation, code, examples, scripts and JSON Schema — is licensed under the **MIT + NO CLAUDE License (MITNC-1.0; SPDX identifier `LicenseRef-MITNC-1.0`)**; see [LICENSE](LICENSE). This is the same licence used by the 0.1 edition.
+- The licence is source-available, not an OSI-approved open-source licence. Its copyright and permission notice and its NO CLAUDE exclusion apply to reuse and redistribution.
+- When reusing the text, credit "Agent Service Docs Spec (ASDS) 0.2, WeiXinTech", link to <https://github.com/WeiXinTech/Agent_Service_Docs_Spec>, link [LICENSE](LICENSE), and indicate changes. Do not describe MITNC-1.0 as an open-source licence.
 - The names and marks of WeiXinTech and of implementing sites remain their own. llms.txt and llmstxt.org are the names of a separate project; this repository claims no ownership of them and grants no rights in them. No certification, endorsement or official status is implied by the name ASDS or by a claim of conformance.
 - Copyright © 2026 重庆未心科技有限公司 (WeiXinTech).
 
@@ -686,6 +685,6 @@ ASDS 0.2 is a breaking draft revision. The full list is in [CHANGELOG.md](CHANGE
 - **Version rules.** `siteVersion` is `YYYY.MM.DD.N`, shared by every current public page and every HTML/Markdown/JSON/Atom view. One release ledger drives all views; entries are append-only; `docRevision` identifies exact bytes. The 0.1 example value `2026.12.1` stays in history and is not rewritten.
 - **Agent-first links.** File-list links go to Markdown, not HTML. HTML is an optional human layer that points back to Markdown and to the home. The inherited llms.txt v2.1 mechanisms and order are unchanged.
 - **Use cases, external references, access and maintenance.** The 0.1 concepts are kept with tighter, checkable fields and rules.
-- **Licence.** The specification is now CC BY 4.0; code, examples and schemas are Apache-2.0. The 0.1 MITNC text is kept for history only.
+- **Licence.** No change: the repository remains under the MIT + NO CLAUDE License (MITNC-1.0), as in 0.1.
 
 A 0.1 implementation is not automatically 0.2-conformant; [MIGRATION.md](MIGRATION.md) describes the one-time transition.
