@@ -1,8 +1,8 @@
 # Agent Service Docs Spec · 0.1 draft
 
-**A public draft specification for the service documentation a website presents to Agents.**
+English | [中文](README.zh.md)
 
-中文说明：[README.zh-CN.md](README.zh-CN.md)。
+**A public draft specification for the service documentation a website presents to Agents.**
 
 An Agent can be handed one URL. That page should explain what the service is, who can do what, where the person must decide, and what changed. This specification proposes:
 
