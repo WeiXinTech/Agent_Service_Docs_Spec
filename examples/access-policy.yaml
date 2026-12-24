@@ -1,0 +1,25 @@
+# Example metadata for documentation units. These are content fields, not a new ACL.
+# The site's existing login, organisation roles and object permissions still decide access.
+documents:
+  - id: site-home
+    kind: guide
+    access: public
+    url: /agent-service-docs.md
+
+  - id: personal-usage-guide
+    kind: guide
+    access: registered                 # any authenticated platform user
+    url: /docs/personal-usage
+
+  - id: org-admin-guide
+    kind: guide
+    access:
+      level: organization
+      organizationId: org_example
+      roles: [owner, admin]            # checked against current platform roles
+    url: /docs/admin
+
+  - id: doubao-local-computer
+    kind: external-reference
+    access: public
+    url: /guides/third-party/doubao-local-computer
