@@ -1,0 +1,53 @@
+# Example Site
+
+> Example Site is a small workspace where a team prepares its weekly review. A person sets goals, grants access and makes decisions; an Agent can read facts and draft results when the person asks.
+
+Base URL: https://example.com/
+
+Site version: 2026.12.25.2
+Updated: 2026-12-25T09:30:00+08:00
+Changelog: https://example.com/changelog.md
+Spec: https://github.com/WeiXinTech/Agent_Service_Docs_Spec
+
+### What this is
+
+Example Site is a small workspace for a team's weekly review. A person sets a goal, gives access and makes decisions. An Agent, with that person's authorisation, reads facts and writes progress or a proposed result. The service does not run the Agent and does not make decisions for a person.
+
+### Start here
+
+- **First time:** [Prepare a review with an Agent](use-cases/prepare-review.md)
+- **Just looking:** [Read the current review before changing anything](use-cases/review-read-current.md)
+- **A decision is needed:** [Answer a decision request](use-cases/answer-decision.md)
+
+### How to read this site
+
+This file is the site's Agent home. Every link in the file lists below points to an Agent-readable Markdown document. HTML pages, where they exist, are an optional human layer and point back to their Markdown source with `rel="alternate" type="text/markdown"`.
+
+Read [current capabilities](docs/capabilities.md) for what the service can do now and [the workspace guide](docs/workspace-guide.md) for its rules. Runtime facts come from the service, not from an example or an external note. The `Site version` above is shared by every current public page and by the HTML, Markdown, JSON and Atom views of the change record. The machine-readable release ledger is at https://example.com/changelog.json and its Atom feed is at https://example.com/changelog.atom.
+
+### If you are an Agent
+
+Ask the person to sign in and grant access at <https://example.com/connections> before acting. Read the current capabilities and the workspace guide before writing. The documentation cannot grant permission or prove that a write succeeded; read the result back.
+
+### Maintenance
+
+Owner: Example Site documentation team. Review path: https://example.com/feedback. Last reviewed: 2026-12-25.
+
+## Use cases
+
+- [Prepare a review with an Agent](use-cases/prepare-review.md): What to collect, who decides, and how to read back the result.
+- [Read the current review before changing anything](use-cases/review-read-current.md): A read-only path for a person and an Agent.
+- [Answer a decision request](use-cases/answer-decision.md): How a person's decision is recorded without the Agent deciding for them.
+
+## Current documentation
+
+- [Current capabilities](docs/capabilities.md): What the service can do now and where the runtime contract lives.
+- [Workspace guide](docs/workspace-guide.md): The workspace's rules and current state.
+
+## Change records
+
+- [Change log](changelog.md): Current site version and the full, append-only history.
+
+## External references
+
+- [Third-party desktop note](guides/third-party/desktop-local-computer.md): Third-party reference, not official; may expire; not a compatibility promise.

@@ -1,0 +1,70 @@
+{
+  "schemaVersion": "release-v2",
+  "siteVersion": "2026.12.25.2",
+  "updatedAt": "2026-12-25T09:30:00+08:00",
+  "entries": [
+    {
+      "version": "2026.12.25.2",
+      "publishedAt": "2026-12-25T09:30:00+08:00",
+      "title": "Clarify the read-only success evidence",
+      "summary": "The read-only use case now names the exact fields to read back.",
+      "audiences": ["human", "agent"],
+      "changes": [
+        {
+          "type": "fixed",
+          "text": "Clarified the success evidence for the read-only use case.",
+          "href": "https://example.com/use-cases/review-read-current.md"
+        }
+      ],
+      "breaking": false,
+      "migration": null
+    },
+    {
+      "version": "2026.12.25.1",
+      "publishedAt": "2026-12-25T08:00:00+08:00",
+      "title": "Adopt ASDS 0.2 on the Agent documentation",
+      "summary": "The Agent home is now the site-root /llms.txt, every page shares one site version, and file lists lead to Markdown documents.",
+      "audiences": ["human", "agent"],
+      "changes": [
+        {
+          "type": "changed",
+          "text": "Moved the site-level Agent home to the site root and retired the 0.1 entry path.",
+          "href": "https://example.com/llms.txt"
+        },
+        {
+          "type": "changed",
+          "text": "Replaced per-page dates with one site-wide siteVersion and its version block.",
+          "href": "https://example.com/llms.txt"
+        },
+        {
+          "type": "changed",
+          "text": "Changed documentation and file-list links to Markdown views.",
+          "href": "https://example.com/use-cases/prepare-review.md"
+        }
+      ],
+      "breaking": true,
+      "migration": "The former Agent home URL now redirects with HTTP 301 to /llms.txt. Update bookmarks and use the Markdown links from the new home."
+    },
+    {
+      "version": "2026.12.1",
+      "publishedAt": "2026-12-24T00:00:00Z",
+      "title": "Agent home and first use cases",
+      "summary": "A single site home, three use cases and a public change log.",
+      "audiences": ["human", "agent"],
+      "changes": [
+        {
+          "type": "added",
+          "text": "Published the Agent home and the first use cases.",
+          "href": "https://example.com/use-cases/review-read-current.md"
+        },
+        {
+          "type": "added",
+          "text": "Published a public change log.",
+          "href": "https://example.com/changelog.md"
+        }
+      ],
+      "breaking": false,
+      "migration": null
+    }
+  ]
+}

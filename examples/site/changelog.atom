@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom"
+      xmlns:asds="https://github.com/WeiXinTech/Agent_Service_Docs_Spec/ns/0.2"
+      xml:lang="en">
+  <id>https://example.com/changelog.atom</id>
+  <title>Example Site change log</title>
+  <subtitle>Rendered from the Example Site release ledger.</subtitle>
+  <updated>2026-12-25T09:30:00+08:00</updated>
+  <author>
+    <name>Example Site documentation team</name>
+  </author>
+  <link rel="self" type="application/atom+xml" href="https://example.com/changelog.atom"/>
+  <link rel="alternate" type="text/markdown" href="https://example.com/changelog.md"/>
+  <asds:siteVersion>2026.12.25.2</asds:siteVersion>
+
+  <entry>
+    <id>https://example.com/changelog#2026-12-25-2</id>
+    <title>Clarify the read-only success evidence</title>
+    <updated>2026-12-25T09:30:00+08:00</updated>
+    <link rel="alternate" type="text/markdown" href="https://example.com/use-cases/review-read-current.md"/>
+    <summary>The read-only use case now names the exact fields to read back.</summary>
+    <content type="text">Breaking: false
+Changes: fixed — Clarified the success evidence for the read-only use case.</content>
+  </entry>
+
+  <entry>
+    <id>https://example.com/changelog#2026-12-25-1</id>
+    <title>Adopt ASDS 0.2 on the Agent documentation</title>
+    <updated>2026-12-25T08:00:00+08:00</updated>
+    <link rel="alternate" type="text/markdown" href="https://example.com/llms.txt"/>
+    <summary>The Agent home is now the site-root /llms.txt, every page shares one site version, and file lists lead to Markdown documents.</summary>
+    <content type="text">Breaking: true
+Migration: The former Agent home URL now redirects with HTTP 301 to /llms.txt. Update bookmarks and use the Markdown links from the new home.</content>
+  </entry>
+
+  <entry>
+    <id>https://example.com/changelog#2026-12-1</id>
+    <title>Agent home and first use cases</title>
+    <updated>2026-12-24T00:00:00Z</updated>
+    <link rel="alternate" type="text/markdown" href="https://example.com/use-cases/review-read-current.md"/>
+    <summary>A single site home, three use cases and a public change log.</summary>
+    <content type="text">Historical 0.1 siteVersion: 2026.12.1
+Breaking: false</content>
+  </entry>
+</feed>

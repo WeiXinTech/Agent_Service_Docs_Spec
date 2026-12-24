@@ -1,15 +1,56 @@
-# Example metadata for documentation units. These are content fields, not a new ACL.
-# The site's existing login, organisation roles and object permissions still decide access.
+# Example documentation metadata for the Example Site mini-site.
+# These are content fields, not an ACL. The platform's existing sign-in,
+# organisation roles and object permissions still decide what a reader may see.
+siteVersion: "2026.12.25.2"
+
 documents:
   - id: site-home
     kind: guide
     access: public
-    url: /agent-service-docs.md
+    url: /llms.txt
+
+  - id: capabilities
+    kind: reference
+    access: public
+    url: /docs/capabilities.md
+
+  - id: workspace-guide
+    kind: guide
+    access: public
+    url: /docs/workspace-guide.md
+
+  - id: prepare-review
+    kind: use-case
+    access: public
+    url: /use-cases/prepare-review.md
+
+  - id: review-read-current
+    kind: use-case
+    access: public
+    url: /use-cases/review-read-current.md
+
+  - id: answer-decision
+    kind: use-case
+    access: public
+    url: /use-cases/answer-decision.md
+
+  - id: changelog
+    kind: change-record
+    access: public
+    url: /changelog.md
+
+  - id: desktop-local-computer
+    kind: external-reference
+    access: public
+    url: /guides/third-party/desktop-local-computer.md
+
+  # Not part of the public example site. These show how restricted units are
+  # declared; the server must enforce the level before sending the content.
 
   - id: personal-usage-guide
     kind: guide
     access: registered                 # any authenticated platform user
-    url: /docs/personal-usage
+    url: /docs/personal-usage.md
 
   - id: org-admin-guide
     kind: guide
@@ -17,9 +58,9 @@ documents:
       level: organization
       organizationId: org_example
       roles: [owner, admin]            # checked against current platform roles
-    url: /docs/admin
+    url: /docs/admin.md
 
-  - id: doubao-local-computer
-    kind: external-reference
-    access: public
-    url: /guides/third-party/doubao-local-computer
+  - id: internal-runbook
+    kind: guide
+    access: internal
+    url: /docs/internal-runbook.md

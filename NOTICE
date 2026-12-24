@@ -1,0 +1,29 @@
+# Notice
+
+## Agent Service Docs Spec (ASDS) 0.2
+
+Copyright © 2026 重庆未心科技有限公司 (WeiXinTech)
+
+## Licence scope
+
+- **CC BY 4.0** — specification text and documentation: `SPEC.md`, `README.md`, `README.zh.md`, `DIFFERENCES.md`, `MIGRATION.md`, `GOVERNANCE.md`, `CONTRIBUTING.md`, `CHANGELOG.md`, `NOTICE`, and other repository documentation outside `examples/`.
+- **Apache License 2.0** — code, all files under `examples/`, `scripts/`, and JSON Schema under `schemas/`.
+- **MIT + NO CLAUDE (MITNC-1.0)** — the 0.1 edition only. A copy of that historical licence is at `licenses/MITNC-1.0.txt`; it is not used for 0.2.
+
+Full texts: [LICENSE](LICENSE), [LICENSE-CODE](LICENSE-CODE), [licenses/MITNC-1.0.txt](licenses/MITNC-1.0.txt).
+
+## Attribution
+
+When reusing ASDS 0.2 text under CC BY 4.0, credit:
+
+> Agent Service Docs Spec (ASDS) 0.2, WeiXinTech — https://github.com/WeiXinTech/Agent_Service_Docs_Spec — CC BY 4.0 — changes indicated.
+
+Link to the repository and to the licence, and indicate if you changed the material. The specification is a draft and should be cited with its edition (0.2).
+
+When reusing code, examples, scripts or schemas under Apache-2.0, keep the copyright, licence and notice information as the licence requires.
+
+## Names and independence
+
+ASDS is an independent specification published by WeiXinTech. It is not an official llmstxt.org standard or extension, and no endorsement or affiliation is claimed. `llms.txt` and `llmstxt.org` are names of a separate project; this repository grants no rights in them.
+
+The names and marks of WeiXinTech and of implementing sites remain their own. No conformance claim is a certification, and no certificate is issued.
