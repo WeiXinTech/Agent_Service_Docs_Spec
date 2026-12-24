@@ -2,6 +2,8 @@
 
 **A public draft specification for the service documentation a website presents to Agents.**
 
+中文说明：[README.zh-CN.md](README.zh-CN.md)。
+
 An Agent can be handed one URL. That page should explain what the service is, who can do what, where the person must decide, and what changed. This specification proposes:
 
 - **one site-level Agent home**, published at `/agent-service-docs.md`, with `/llms.txt` kept as the compatibility name for the existing `llmstxt.org` convention;
