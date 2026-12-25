@@ -118,7 +118,7 @@ for (const file of requiredFiles) {
 }
 
 const spec = readText(join(ROOT, 'SPEC.md'));
-for (let n = 1; n <= 20; n += 1) {
+for (let n = 1; n <= 21; n += 1) {
   const id = `ASDS-${String(n).padStart(2, '0')}`;
   check(spec.includes(id), `SPEC.md does not mention ${id}`);
 }

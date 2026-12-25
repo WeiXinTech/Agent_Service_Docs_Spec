@@ -35,9 +35,9 @@ This is a public draft, not an approved standard. It is maintained in the open a
 
 `MUST`, `MUST NOT`, `SHOULD`, `SHOULD NOT` and `MAY` are used as defined in [RFC 2119](https://www.rfc-editor.org/rfc/rfc2119) and [RFC 8174](https://www.rfc-editor.org/rfc/rfc8174).
 
-The requirements of ASDS 0.2 are the numbered items **ASDS-01 to ASDS-20**, together with the requirements of llms.txt v2.1 that apply to the file. Each numbered item and its sub-items form one requirement. Text marked **Inherited** restates llms.txt v2.1 and adds nothing; examples, notes and checklists restate the numbered requirements and add nothing to them. If explanatory text appears to create an obligation that is not in a numbered item, the numbered item controls.
+The requirements of ASDS 0.2 are the numbered items **ASDS-01 to ASDS-21**, together with the requirements of llms.txt v2.1 that apply to the file. Each numbered item and its sub-items form one requirement. Text marked **Inherited** restates llms.txt v2.1 and adds nothing; examples, notes and checklists restate the numbered requirements and add nothing to them. If explanatory text appears to create an obligation that is not in a numbered item, the numbered item controls.
 
-A statement is an **ASDS addition** only if it appears as ASDS-01 to ASDS-20. Section 3.4 lists all of them. ASDS 0.2 adds no other requirement.
+A statement is an **ASDS addition** only if it appears as ASDS-01 to ASDS-21. Section 3.4 lists all of them. ASDS 0.2 adds no other requirement.
 
 ### 1.2 Terms
 
@@ -62,7 +62,7 @@ A statement is an **ASDS addition** only if it appears as ASDS-01 to ASDS-20. Se
 
 ### 1.3 Conformance
 
-A site **conforms to ASDS 0.2** when its site-root `/llms.txt`, its linked public documentation and the surrounding site satisfy every `MUST` in ASDS-01–ASDS-20 and the applicable requirements of llms.txt v2.1. A `SHOULD` may be departed from only for a reason the site can state; departures do not by themselves invalidate a conformance claim, but a pattern of departures means the site is not following the specification.
+A site **conforms to ASDS 0.2** when its site-root `/llms.txt`, its linked public documentation and the surrounding site satisfy every `MUST` in ASDS-01–ASDS-21 and the applicable requirements of llms.txt v2.1. A `SHOULD` may be departed from only for a reason the site can state; departures do not by themselves invalidate a conformance claim, but a pattern of departures means the site is not following the specification.
 
 Conformance is self-attested. There is no certification body (ASDS-20).
 
@@ -150,6 +150,7 @@ These are restatements, not redefinitions. Read [llms.txt v2.1](https://llmstxt.
 | ASDS-18 | Caching and conditional requests | Added |
 | ASDS-19 | Maintenance, ownership and link durability | Added |
 | ASDS-20 | Self-attested conformance claims; no certification | Added |
+| ASDS-21 | Change records are written for the reader: what they can now do or understand; editorial-only releases say so | Added |
 
 [DIFFERENCES.md](DIFFERENCES.md) gives the same mapping with fuller notes on the baseline.
 
@@ -433,6 +434,15 @@ A breaking change **MUST** carry a migration or replacement note. An entry **MUS
 
 The ledger **MUST** include every published siteVersion and is the source of truth for version history. Every other view's `siteVersion` (including a JSON field or the Atom element in §6.3) **MUST** equal the ledger's current value.
 
+#### 6.5.1 Reader-facing change records (ASDS-21)
+
+A release record is written for a reader deciding what to do next, not as a record of the work done.
+
+- Each `changes[].text` **SHOULD** name the affected subject and what a reader can now do, understand or rely on. When a public document is affected, the change object **SHOULD** link to it in `href`.
+- A release that only edits wording, layout, indexes or other editorial matter still needs its ledger entry. Its text **SHOULD** say that it is editorial and **SHOULD NOT** imply a change in capability or behaviour.
+- `summary` **SHOULD** give the one or two sentences a reader needs first. It **SHOULD NOT** restate the whole `changes[]` list.
+- When a public path, field, permission, name or behaviour changes, the entry **SHOULD** state what a reader has to do differently. A breaking change **MUST** put the replacement in `migration` (see §6.5).
+
 ### 6.6 Append-only history and corrections (ASDS-12)
 
 Published entries and editions are history. A site **MUST NOT** edit, delete, reorder, renumber or silently rewrite them. A correction **MUST** be a new entry with a new siteVersion and a new `publishedAt`, appended as the newest release; the earlier entry stays as written. The new entry **SHOULD** name the version or entry it corrects.
@@ -619,7 +629,7 @@ Link: </llms.txt>; rel="describedby",
 
 ### 11.1 Claims (ASDS-20)
 
-A site **MAY** claim "Conforms to Agent Service Docs Spec 0.2" only if it satisfies ASDS-01–ASDS-20 and the applicable requirements of llms.txt v2.1. A conformance statement **MUST** name the `siteVersion` it was checked against and the date of the check. A claim covers that siteVersion; later releases renew or revise it.
+A site **MAY** claim "Conforms to Agent Service Docs Spec 0.2" only if it satisfies ASDS-01–ASDS-21 and the applicable requirements of llms.txt v2.1. A conformance statement **MUST** name the `siteVersion` it was checked against and the date of the check. A claim covers that siteVersion; later releases renew or revise it.
 
 Conformance is self-attested. There is no certification body and the publisher does not operate a certification programme. A site **MUST NOT** call its implementation "certified", "approved" or "official", or imply endorsement by llmstxt.org or WeiXinTech. A site that implements only part of ASDS **MUST** say it is partial and **MUST NOT** claim conformance.
 
@@ -655,6 +665,7 @@ A site claiming conformance **MUST** be able to answer yes to each item below. T
 - [ ] ASDS-18 — the home, ledger and Markdown views expose `ETag` and honour `If-None-Match`; restricted content is not shared-cached.
 - [ ] ASDS-19 — a public owner and review path are named; review is current; retired URLs remain reachable or redirect; stale claims are reviewed or marked.
 - [ ] ASDS-20 — the claim names this version, the siteVersion and the date; it is self-attested and makes no certification or official-endorsement claim.
+- [ ] ASDS-21 — change entries say what a reader can do, understand or rely on (or plainly say the release is editorial only); `summary` does not restate the full `changes[]` list.
 
 The repository's zero-dependency script `node scripts/check-examples.mjs` checks the examples in this repository, not a site's conformance. It is a starting point, not a certification tool.
 

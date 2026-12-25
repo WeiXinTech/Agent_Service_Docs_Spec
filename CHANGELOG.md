@@ -21,6 +21,7 @@ A breaking draft revision. 0.2 supersedes 0.1 and is not backward-compatible wit
 - Added the optional `docRevision` SHA-256 content hash.
 - Defined one release ledger as the source of all views, and `release-v2` fields (`publishedAt` replaces the 0.1 example's date-only `releasedAt`; `updatedAt` is RFC 3339).
 - Made history append-only: no edits, deletions, reordering or renumbering. Corrections are new entries. The historical 0.1 sample value `2026.12.1` is kept and is not a valid 0.2 siteVersion.
+- Added ASDS-21 (change-record clarity): a release record is written for a reader deciding what to do next — state what a reader can now do, understand or rely on; an editorial-only release says so; `summary` does not restate the whole `changes[]` list.
 
 ### Agent-first documents and access
 
@@ -29,7 +30,7 @@ A breaking draft revision. 0.2 supersedes 0.1 and is not backward-compatible wit
 - Kept and tightened external references: a clear label, dated fields, limitations, lifecycle and `reviewAfter`.
 - Kept content kind (now a required declaration) separate from access level; non-public content is enforced server-side before sending.
 - Added explicit caching, ownership, review and link-durability requirements.
-- Replaced the vague conformance list with a 20-item self-check tied to ASDS-01–ASDS-20 and a self-attested claim rule.
+- Replaced the vague conformance list with a 21-item self-check tied to ASDS-01–ASDS-21 and a self-attested claim rule.
 
 ### Repository and licence
 

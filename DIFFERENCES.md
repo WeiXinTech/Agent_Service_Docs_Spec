@@ -23,7 +23,7 @@ These are v2.1's, not ASDS inventions. SPEC.md §3.3 restates them so that the s
 
 ## 2. Every ASDS 0.2 addition
 
-"Tightened" turns an existing v2.1 recommendation or allowed practice into a requirement. "Added" has no counterpart in v2.1. All twenty items are in SPEC.md §3.4 as a closed list; no other ASDS requirement exists.
+"Tightened" turns an existing v2.1 recommendation or allowed practice into a requirement. "Added" has no counterpart in v2.1. All twenty-one items are in SPEC.md §3.4 as a closed list; no other ASDS requirement exists.
 
 | ID | Type | What v2.1 has | What ASDS 0.2 requires |
 |---|---|---|---|
@@ -46,7 +46,8 @@ These are v2.1's, not ASDS inventions. SPEC.md §3.3 restates them so that the s
 | **ASDS-17** | Added | None. | Every unit has an effective access level (`public`, `registered`, `organization`, `internal` or structured extension); non-public content is enforced server-side before sending; not in public indexes/caches; missing/unknown denied in enforcement; access labels are not protection for secrets. |
 | **ASDS-18** | Added | None. | Home, ledger and public Markdown views expose `ETag` and answer `If-None-Match` with 304; public content may be shared-cached, restricted content is private/no-store; cache must not bypass access checks. |
 | **ASDS-19** | Added | None. | Public owner and review path named; regular review; stale content marked/updated; retired URLs stay reachable, redirect, or 410 with a successor; capability facts come from the service. |
-| **ASDS-20** | Added | None. | A conformance claim requires satisfying ASDS-01–20 and v2.1; it names the edition, siteVersion and date; it is self-attested, not certified or official; partial adoption is stated as partial. |
+| **ASDS-20** | Added | None. | A conformance claim requires satisfying ASDS-01–21 and v2.1; it names the edition, siteVersion and date; it is self-attested, not certified or official; partial adoption is stated as partial. |
+| **ASDS-21** | Added | No guidance on how a change entry is written. | A release record is written for a reader deciding what to do next: name the affected subject and what the reader can now do, understand or rely on; link the affected public document; an editorial-only release says so rather than implying a capability change; `summary` does not restate the whole `changes[]` list; a changed path, field, permission, name or behaviour says what the reader must do differently. |
 
 ## 3. What ASDS does not add
 
